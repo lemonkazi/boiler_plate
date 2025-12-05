@@ -33,7 +33,7 @@ class ProductDTO
             description: $data['description'] ?? null,
             price: (float) $data['price'],
             stock: (int) $data['stock'],
-            is_active: (bool) ($data['is_active'] ?? true),
+            is_active: (bool) ($data['is_active'] ?? false),
         );
     }
 
