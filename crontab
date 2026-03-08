@@ -1,0 +1,2 @@
+# File: crontab
+* * * * * cd /var/www/html && /usr/local/bin/php artisan schedule:run >> /var/www/html/cronlog/cron.log 2>&1
