@@ -25,20 +25,20 @@ export default defineConfig({
         },
     },
     // Add server configuration for Docker
-    // server: {
-    //     host: '0.0.0.0', // Important: Bind to all interfaces
-    //     port: 5173,
-    //     hmr: {
-    //         host: 'localhost',
-    //         port: 5173,
-    //         protocol: 'ws',
-    //     },
-    //     watch: {
-    //         usePolling: true, // Required for Docker file watching
-    //         interval: 100,
-    //     },
-    //     strictPort: true,
-    // },
+    server: {
+        host: '0.0.0.0', // Important: Bind to all interfaces
+        port: 5173,
+        hmr: {
+            host: 'localhost',
+            port: 5173,
+            protocol: 'ws',
+        },
+        watch: {
+            usePolling: true, // Required for Docker file watching
+            interval: 100,
+        },
+        strictPort: true,
+    },
     // build: {
     //     outDir: 'public/build',
     //     manifest: 'manifest.json',

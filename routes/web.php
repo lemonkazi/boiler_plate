@@ -6,21 +6,16 @@ use App\Http\Controllers\Web\ProductController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-/**
- * Web Routes
- *
- * SOLID: Single Responsibility Principle (SRP)
- * Routes are organized by functionality (auth, admin panel).
- */
-
-// Public Routes
-Route::get('/', function () {
-    if (Auth::check()) {
-        return redirect()->route('admin.dashboard');
-    }
-    return redirect()->route('login');
-});
-
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
 
 // Guest Routes (Authentication)
 Route::middleware('guest')->group(function () {
@@ -50,3 +45,8 @@ Route::middleware(['auth', App\Http\Middleware\AdminMiddleware::class])
         // Product Management (Resource Routes)
         Route::resource('products', ProductController::class);
     });
+
+// Frontend Vue App Route
+Route::get('/{any}', function () {
+    return view('app');
+})->where('any', '.*');

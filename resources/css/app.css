@@ -1,11 +1,16 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/*
+ * Connect our Tailwind v3 config to the v4 engine.
+ * This ensures colors, fonts, and the 'max-w-site' container are available.
+ */
+@config "../../tailwind.config.js";
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/*
+ * We import our custom styles into the 'components' layer.
+ * This prevents them from overriding Tailwind utilities (like .flex, .hidden, etc.)
+ * by putting them in the correct place in the CSS cascade.
+ */
+@layer components {
+  @import "./style.css";
 }
