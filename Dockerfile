@@ -29,8 +29,18 @@ RUN echo "=== Listing files before npm build ===" && \
     echo "=== Checking package.json ===" && \
     cat package.json || echo "package.json not found"
 
+# Ensure correct architecture for Rollup
+ENV npm_config_arch=x64
+ENV npm_config_platform=linux
+ENV npm_config_target_arch=x64
+ENV npm_config_target_platform=linux
+
+# Remove existing node_modules and package-lock.json if they exist
+RUN rm -rf node_modules package-lock.json
+
 # Install npm dependencies
-RUN npm install --verbose
+RUN npm install -g yarn
+RUN yarn install --frozen-lockfile
 
 # Build assets with debugging
 # RUN echo "=== Building assets ===" && \
@@ -45,20 +55,27 @@ RUN npm install --verbose
 #     ls -la public/build/manifest.json 2>/dev/null || echo "manifest.json not found"
 
 # Set permissions
+# FIX: Set proper permissions BEFORE npm install
 RUN mkdir -p /var/www/html/storage/framework/views \
+    /var/www/html/storage/framework/cache \
+    /var/www/html/storage/framework/sessions \
     /var/www/html/storage/logs \
     /var/www/html/bootstrap/cache \
     /var/lib/php/sessions \
     /var/www/html/cronlog \
  && chown -R www-data:www-data /var/www/html \
- && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage \
+    && chmod -R 775 /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/lib/php/sessions \
+    && chmod -R 775 /var/www/html/cronlog \
+    # Create and set permissions for specific files
  && touch /var/www/html/storage/logs/laravel.log \
  && chown www-data:www-data /var/www/html/storage/logs/laravel.log \
  && chmod 664 /var/www/html/storage/logs/laravel.log \
  && touch /var/www/html/cronlog/cron.log \
- && chown -R www-data:www-data /var/www/html/cronlog \
- && chmod -R 775 /var/www/html/cronlog \
- && chown www-data:www-data /var/lib/php/sessions \
+    && chown www-data:www-data /var/www/html/cronlog/cron.log \
+    && chmod 664 /var/www/html/cronlog/cron.log \
+    && chown -R www-data:www-data /var/lib/php/sessions \
  && chmod 700 /var/lib/php/sessions
 
 # Copy and configure cron

@@ -6,7 +6,7 @@ php-fpm -F &
 
 # Start Vite dev server in the background
 echo "Starting Vite dev server..."
-npm run dev &
+yarn dev &
 
 # Wait for both services
 echo "Both services are running..."
