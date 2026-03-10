@@ -6,7 +6,7 @@ LABEL laravel-app="true"
 WORKDIR /var/www/html
 
 COPY php.ini/zz-docker.conf /usr/local/etc/php-fpm.d/zz-docker.conf
-
+COPY docker-compose/php/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
 # Copy composer files first
 COPY composer.json composer.lock* ./
 
